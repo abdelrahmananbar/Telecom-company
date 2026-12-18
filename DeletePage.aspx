@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,33 +21,23 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Delete Benefits</h1>
-
-            <!-- Input field for mobile number -->
-            <div class="form-group">
-                <asp:Label ID="Label1" runat="server" Text="Enter the mobile number you want to delete from" CssClass="result-label"></asp:Label>
-                <asp:TextBox ID="toto1" runat="server" CssClass="form-control"></asp:TextBox>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="adminPage.aspx">Admin console</a></nav>
+        <h1>Remove plan benefits</h1>
+        <p class="lead">Unlink the benefits an account gets from one plan. The benefits stay on record but no longer belong to the number.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label1" runat="server" Text="Mobile number" AssociatedControlID="toto1"></asp:Label>
+                <asp:TextBox ID="toto1" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="off"></asp:TextBox>
             </div>
-
-            <!-- Input field for plan ID -->
-            <div class="form-group">
-                <asp:Label ID="Label2" runat="server" Text="Plan ID" CssClass="result-label"></asp:Label>
-                <asp:TextBox ID="toto2" runat="server" CssClass="form-control"></asp:TextBox>
+            <div class="field">
+                <asp:Label ID="Label2" runat="server" Text="Plan ID" AssociatedControlID="toto2"></asp:Label>
+                <asp:TextBox ID="toto2" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
             </div>
-
-            <!-- Button to delete -->
-            <div class="form-group">
-                <asp:Button ID="Button1" runat="server" Text="Delete" OnClick="Button1_Click" />
-            </div>
-
-            <!-- Result display label -->
-            <asp:Label ID="Label4" runat="server" CssClass="result-label"></asp:Label>
-
-            <!-- Return to Home page button -->
-            <div class="form-group">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home page" OnClick="Button2_Click" CssClass="btn-back" />
-            </div>
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Remove benefits" CssClass="btn-danger" />
+        </div>
+        <asp:Label ID="Label4" runat="server" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to admin console" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

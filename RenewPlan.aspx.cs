@@ -26,27 +26,27 @@ namespace WebApplication1
             string x4 = RadioButtonList1.Text;
             if (string.IsNullOrWhiteSpace(x) || string.IsNullOrWhiteSpace(x2) || string.IsNullOrWhiteSpace(x3) || string.IsNullOrWhiteSpace(x4))
             {
-                Label5.Text = "please fill the inputs";
+                Label5.Text = "Fill in every field.";
                 return;
             }
             if (x.Length != 11)
             {
-                Label5.Text = "Enter a valid 11 bit number";
+                Label5.Text = "Enter an 11-digit mobile number.";
                 return;
             }
             if (!(Decimal.TryParse(x2, out _)))
             {
-                Label5.Text = "Please enter a valid mumber format.";
+                Label5.Text = "Enter a valid number.";
                 return;
             }
             if (!(int.TryParse(x3, out _)))
             {
-                Label5.Text = "Please enter a valid mumber format.";
+                Label5.Text = "Enter a valid number.";
                 return;
             }
             if (x4 == null)
             {
-                Label5.Text = "Please make a tick";
+                Label5.Text = "Choose a payment method.";
                 return;
             }
 
@@ -56,18 +56,18 @@ namespace WebApplication1
             Reneww.Parameters.AddWithValue("@amount", x2);
             Reneww.Parameters.AddWithValue("@plan_id", x3);
             Reneww.Parameters.AddWithValue("@payment_method", x4);
-            Label5.Text = "Successful operation";
+            Label5.Text = "Payment received. The plan has been renewed.";
 
             conn.Open();
             try
             {
                 SqlDataReader reader = Reneww.ExecuteReader();
-                Label5.Text = "Successful operation";
+                Label5.Text = "Payment received. The plan has been renewed.";
                 conn.Close();
             }
             catch
             {
-                Label5.Text = "UnSuccessful operation";
+                Label5.Text = "The payment could not be processed. Check the details and try again.";
                 conn.Close();
             }
 

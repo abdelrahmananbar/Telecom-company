@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,33 +21,23 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Insert Wallet and Plan ID</h1>
-
-            <!-- Wallet ID input -->
-            <div class="form-group">
-                <asp:Label ID="Label1" runat="server" Text="Please enter the wallet ID you want"></asp:Label>
-                <asp:TextBox ID="TextBox1" runat="server" CssClass="form-control"></asp:TextBox>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="adminPage.aspx">Admin console</a></nav>
+        <h1>Cashback for a plan</h1>
+        <p class="lead">Total cashback a wallet received from one plan's benefits.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label1" runat="server" Text="Wallet ID" AssociatedControlID="TextBox1"></asp:Label>
+                <asp:TextBox ID="TextBox1" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
             </div>
-
-            <!-- Plan ID input -->
-            <div class="form-group">
-                <asp:Label ID="Label2" runat="server" Text="Please enter the plan ID you want"></asp:Label>
-                <asp:TextBox ID="TextBox2" runat="server" CssClass="form-control"></asp:TextBox>
+            <div class="field">
+                <asp:Label ID="Label2" runat="server" Text="Plan ID" AssociatedControlID="TextBox2"></asp:Label>
+                <asp:TextBox ID="TextBox2" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
             </div>
-
-            <!-- Insert button -->
-            <div class="form-group">
-                <asp:Button ID="Button1" runat="server" Text="Insert" OnClick="Button1_Click" CssClass="btn btn-primary" />
-            </div>
-
-            <!-- Result message -->
-            <asp:Label ID="hello" runat="server" CssClass="result-label"></asp:Label>
-
-            <!-- Return to home page button -->
-            <div class="home-button">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" CssClass="btn-back" />
-            </div>
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Show cashback" />
+        </div>
+        <asp:Label ID="hello" runat="server" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to admin console" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

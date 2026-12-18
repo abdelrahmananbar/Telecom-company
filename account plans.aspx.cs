@@ -26,7 +26,7 @@ namespace WebApplication1
             reader.Close();
             if (dt.Rows.Count == 0)
             {
-                Label2.Text = "No results found.";
+                Label2.Text = "Nothing matches these details.";
                 accountypl.Visible = false;
             }
             else

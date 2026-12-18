@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 <body>
@@ -21,16 +22,16 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Shops Available</h1>
-            <asp:Label ID="Label1" runat="server" Text="Shops Available"></asp:Label>
-            <div class="grid-container">
-                <asp:GridView ID="GridView1" runat="server">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="CustomerAction.aspx">Customer portal</a></nav>
+        <h1>Shops</h1>
+        <asp:Label ID="Label1" runat="server" Text="Shops where vouchers can be redeemed." CssClass="lead"></asp:Label>
+        <asp:Label ID="Label2" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="GridView1" runat="server" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="There is nothing to show yet.">
                 </asp:GridView>
-            </div>
-            <asp:Label ID="Label2" runat="server" Text=""></asp:Label>
-            <br />
-            <asp:Button ID="Button1" runat="server" Text="Return to Previous Page" OnClick="Button1_Click" CssClass="btn-back" />
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to customer portal" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

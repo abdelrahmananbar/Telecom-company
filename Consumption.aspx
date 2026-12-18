@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,39 +21,31 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div>
-            <h1>Consumption Report</h1>
-
-            <!-- Plan Name -->
-            <asp:Label ID="lblPlanName" runat="server" Text="Plan Name: " AssociatedControlID="txtPlanName"></asp:Label>
-            <br />
-            <asp:TextBox ID="txtPlanName" runat="server" Placeholder="Enter plan name"></asp:TextBox>
-            <br />
-
-            <!-- Start Date -->
-            <asp:Label ID="lblStartDate" runat="server" Text="Start Date: " AssociatedControlID="txtStartDate"></asp:Label>
-            <br />
-            <asp:TextBox ID="txtStartDate" runat="server" Placeholder="YYYY-MM-DD"></asp:TextBox>
-            <br />
-
-            <!-- End Date -->
-            <asp:Label ID="lblEndDate" runat="server" Text="End Date: " AssociatedControlID="txtEndDate"></asp:Label>
-            <br />
-            <asp:TextBox ID="txtEndDate" runat="server" Placeholder="YYYY-MM-DD"></asp:TextBox>
-            <br />
-
-            <!-- Submit Button -->
-            <asp:Button ID="btnSubmit" runat="server" CssClass="aspNet-Button" Text="Get Consumption" OnClick="btnSubmit_Click" />
-            <br />
-            <asp:Label ID="Label1" runat="server" Text=""></asp:Label>
-            <br />
-
-            <!-- Grid to Display Results -->
-            <asp:GridView ID="gvConsumption" runat="server" CssClass="grid-view" AutoGenerateColumns="True" />
-            
-            <!-- Return to Home Page Button -->
-            <asp:Button ID="Button1" runat="server" CssClass="btn-back" Text="Return to Home Page" OnClick="Button1_Click1" />
-            <br />
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Consumption for a plan</h1>
+        <p class="lead">Total data, minutes and SMS used on a plan between two dates.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="lblPlanName" runat="server" Text="Plan name" AssociatedControlID="txtPlanName"></asp:Label>
+                <asp:TextBox ID="txtPlanName" runat="server"></asp:TextBox>
+                <p class="hint">Use the plan name exactly as it appears in <a href="DisplayAllServices.aspx">Service plans</a>.</p>
+            </div>
+            <div class="field">
+                <asp:Label ID="lblStartDate" runat="server" Text="From" AssociatedControlID="txtStartDate"></asp:Label>
+                <asp:TextBox ID="txtStartDate" runat="server" TextMode="Date"></asp:TextBox>
+            </div>
+            <div class="field">
+                <asp:Label ID="lblEndDate" runat="server" Text="To" AssociatedControlID="txtEndDate"></asp:Label>
+                <asp:TextBox ID="txtEndDate" runat="server" TextMode="Date"></asp:TextBox>
+            </div>
+            <asp:Button ID="btnSubmit" runat="server" OnClick="btnSubmit_Click" Text="Show consumption" />
+        </div>
+        <asp:Label ID="Label1" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="gvConsumption" runat="server" AutoGenerateColumns="True" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="Nothing matches these details." />
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click1" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

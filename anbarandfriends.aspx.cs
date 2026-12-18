@@ -35,13 +35,13 @@ namespace WebApplication1
                 // Validate that no fields are blank
                 if (string.IsNullOrEmpty(mobbeb) || string.IsNullOrEmpty(bef) || string.IsNullOrEmpty(pef))
                 {
-                    result.Text = "All fields must be filled in. Please complete all fields.";
+                    result.Text = "Fill in every field.";
                     result.ForeColor = System.Drawing.Color.Red;
                     return;
                 }
                 if (mobbeb.Length != 11)
                 {
-                    result.Text = "Enter 11 bit Mobile number";
+                    result.Text = "Enter an 11-digit mobile number.";
                     result.ForeColor = System.Drawing.Color.Red;
                     return;
                 }
@@ -49,14 +49,14 @@ namespace WebApplication1
                 // Validate that Benefit ID and Payment ID are numeric
                 if (!int.TryParse(bef, out int benefitId))
                 {
-                    result.Text = "Invalid Benefit ID. Please enter a numeric value.";
+                    result.Text = "Enter the benefit ID as a number.";
                     result.ForeColor = System.Drawing.Color.Red;
                     return;
                 }
 
                 if (!int.TryParse(pef, out int paymentId))
                 {
-                    result.Text = "Invalid Payment ID. Please enter a numeric value.";
+                    result.Text = "Enter the payment ID as a number.";
                     result.ForeColor = System.Drawing.Color.Red;
                     return;
                 }
@@ -79,19 +79,19 @@ namespace WebApplication1
                 // Provide feedback to the user
                 if (rowsAffected > 0)
                 {
-                    result.Text = "Cashback successfully applied to the wallet!";
+                    result.Text = "Cashback added to your wallet.";
                     result.ForeColor = System.Drawing.Color.Green;
                 }
                 else
                 {
-                    result.Text = "No rows were updated. Please check your input or ensure the payment is successful.";
+                    result.Text = "No cashback was added. Check that the payment ID belongs to a successful payment on this number.";
                     result.ForeColor = System.Drawing.Color.Orange;
                 }
             }
             catch (Exception ex)
             {
                 // Handle errors and display them
-                result.Text = "An error occurred: " + ex.Message;
+                result.Text = "Something went wrong: " + ex.Message;
                 result.ForeColor = System.Drawing.Color.Red;
             }
             finally

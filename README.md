@@ -1,24 +1,26 @@
 # Telecom
 
-A mobile operator's customer and admin portal, built on a SQL Server database designed from scratch. Customers check usage, renew plans, top up, collect cashback and redeem vouchers. Admins look across every account, wallet, payment, shop and support ticket.
+A mobile operator's customer and admin portal, built on a **Microsoft SQL Server (MSSQL)** database designed from scratch. Customers check usage, renew plans, top up, collect cashback and redeem vouchers. Admins look across every account, wallet, payment, shop and support ticket.
 
 This was a team project for a university databases course. It ran in three milestones:
 
 1. **Conceptual and logical design:** an EERD of the telecom domain, mapped to a relational schema.
-2. **Implementation in T‑SQL:** tables, constraints, views, functions and stored procedures.
+2. **Implementation in T‑SQL on MSSQL:** tables, constraints, views, functions and stored procedures.
 3. **A web front end:** an ASP.NET Web Forms app where every screen calls one of those database objects.
+
+**Stack:** C# · ASP.NET Web Forms (.NET Framework 4.8) · Microsoft SQL Server (MSSQL) · T‑SQL
 
 ![Customer dashboard](docs/screenshots/customer-dashboard.png)
 
 ## Contents
 
 - [Features](#features)
+- [Interface](#interface)
 - [Database design](#database-design)
 - [How the app uses the database](#how-the-app-uses-the-database)
 - [Running it locally](#running-it-locally)
 - [Project structure](#project-structure)
 - [Screenshots](#screenshots)
-- [Known limitations](#known-limitations)
 
 ## Features
 
@@ -45,6 +47,18 @@ Service plans and shops can be browsed without signing in.
 - View wallets and their owners, cashback counts per wallet, average transfer amounts and whether a number is linked to a wallet.
 - View vouchers redeemed at e‑shops and at physical stores.
 - View resolved tickets.
+
+## Interface
+
+Every screen follows the same pattern, so a page learned once is learned everywhere:
+
+- **Two hubs.** The customer dashboard groups its 15 features into Plans and usage, Payments and wallet, Rewards, and Support. The admin console lists 17 reports and actions the same way. Every entry is a plain link with a short description.
+- **One feature layout.** Each page has a breadcrumb back to its hub, a title and one sentence on what the page does. The inputs sit in a single form card, with the result or message underneath.
+- **Inputs that fit the data.** Dates use the browser's date picker. IDs and amounts use number fields. Mobile numbers are limited to 11 digits and bring up the numeric keypad on phones. The payment method suggests `cash` or `credit`, the two values the database accepts.
+- **Mobile number filled in.** The number used to sign in is kept for the browser tab and filled into later customer forms. Signing out clears it.
+- **Readable results.** Result tables turn database column names such as `mobileNo` and `data_consumption` into "Mobile number" and "Data consumption", right‑align numbers, and drop the midnight time from dates. An empty result says so instead of showing nothing.
+- **Clear outcomes.** Every message says what happened or what to fix, such as "Enter an 11‑digit mobile number." Confirmations appear in a teal box and errors in a red one. The button that removes data is red.
+- **Responsive and accessible.** Layouts collapse to one column on phones. Every field has a label, keyboard focus is always visible, and motion is turned off for people who prefer reduced motion.
 
 ## Database design
 
@@ -134,7 +148,7 @@ Each page builds a parameterized `SqlCommand` (no string‑concatenated SQL) aga
 | `highestvouch.aspx` / `redeem.aspx` | `Account_Highest_Voucher` / `Redeem_voucher_points` | Customer |
 | `tecktik.aspx` | `Ticket_Account_Customer` | Customer |
 | `benefits.aspx` | `allBenefits` | Customer |
-| `offferdplans.aspx` / `Shops.aspx` | `allServicePlans` / `allShops` | Anyone |
+| `DisplayAllServices.aspx` / `Shops.aspx` | `allServicePlans` / `allShops` | Anyone |
 | `customer view.aspx` / `account plans.aspx` | `allCustomerAccounts` / `Account_Plan` | Admin |
 | `accpda.aspx` / `totalusage.aspx` | `Account_Plan_date` / `Account_Usage_Plan` | Admin |
 | `DeletePage.aspx` / `SMSOFFERS.aspx` | `Benefits_Account` / `Account_SMS_Offers` | Admin |
@@ -146,17 +160,17 @@ Each page builds a parameterized `SqlCommand` (no string‑concatenated SQL) aga
 
 ## Running it locally
 
-**Requirements:** Windows, Visual Studio 2019 or later with the *ASP.NET and web development* workload (includes .NET Framework 4.8 and SQL Server Express LocalDB).
+**Requirements:** Windows and Visual Studio 2019 or later with the *ASP.NET and web development* workload. The workload includes .NET Framework 4.8 and SQL Server Express LocalDB, the local edition of Microsoft SQL Server. Any other MSSQL instance works too.
 
 1. Create the database. In Visual Studio, open **SQL Server Object Explorer** and connect to `(localdb)\MSSQLLocalDB`. Then run [`database/telecom.sql`](database/telecom.sql). It creates the `Milestone2DB_24` database with all tables, views, functions and procedures.
    ```powershell
    # or from a terminal
    sqlcmd -S "(localdb)\MSSQLLocalDB" -i database\telecom.sql
    ```
-2. Add some data. The script creates the schema only, so insert a few profiles, accounts, plans and subscriptions before signing in as a customer.
-3. Open `WebApplication1.csproj` in Visual Studio and run it with **F5**. NuGet restores the packages, and the app starts on `Home Page.aspx` in IIS Express.
+2. Insert some rows: a few profiles, accounts, plans and subscriptions. A customer signs in with an account's mobile number and password.
+3. Open `WebApplication1.csproj` in Visual Studio and run it with **F5**. NuGet restores the packages, and the app starts on `Home Page.aspx` in IIS Express. The admin demo sign‑in is `123` / `123`.
 
-To use another SQL Server instance, change `MyDatabaseConnection` in [`Web.config`](Web.config).
+To use another MSSQL instance, change `MyDatabaseConnection` in [`Web.config`](Web.config).
 
 ## Project structure
 
@@ -168,36 +182,38 @@ To use another SQL Server instance, change `MyDatabaseConnection` in [`Web.confi
 ├── adminPage.aspx            admin console
 ├── *.aspx / *.aspx.cs        one page per feature, each with its code-behind
 ├── Content/site.css          shared stylesheet for every page
+├── Content/site.js           mobile number fill-in and result table formatting
 ├── database/telecom.sql      full database script (milestone 2)
 ├── docs/                     EERD and screenshots
 └── Web.config                connection string and runtime settings
 ```
 
-The interface uses a single stylesheet, [`Content/site.css`](Content/site.css). Every page uses the same top bar and layout, and the stylesheet sets colors, type and spacing as CSS variables. ASP.NET's generated markup (GridView tables, RadioButtonLists, label spans) is styled through the stylesheet, so the code‑behind did not change.
+The look comes from one stylesheet, [`Content/site.css`](Content/site.css), which sets colors, type and spacing as CSS variables and styles the markup ASP.NET generates (GridView tables, RadioButtonLists, labels). The pages keep their server controls, IDs and event handlers. Hub pages that only navigated now use plain links instead of postback buttons.
 
 ## Screenshots
 
-The screenshots below were rendered from the pages' markup with the real stylesheet. The rows in the tables are sample data.
+These were rendered from the pages' markup with the real stylesheet and script. The table rows and form values are sample data.
 
-| Start | Customer portal |
+| Start | Customer sign‑in |
 |---|---|
-| ![Start page](docs/screenshots/home.png) | ![Customer portal](docs/screenshots/customer-portal.png) |
+| ![Start page](docs/screenshots/home.png) | ![Customer sign-in](docs/screenshots/sign-in.png) |
 
-| Admin console | Plan consumption |
+| Renew a plan | Top successful payments |
 |---|---|
-| ![Admin console](docs/screenshots/admin-console.png) | ![Consumption report](docs/screenshots/consumption.png) |
+| ![Renew a plan, with a confirmation](docs/screenshots/renew-plan.png) | ![Top successful payments](docs/screenshots/top-payments.png) |
+
+| Admin console | Service plans |
+|---|---|
+| ![Admin console](docs/screenshots/admin-console.png) | ![Service plans](docs/screenshots/service-plans.png) |
 
 ![Wallets and their owners](docs/screenshots/wallets.png)
 
-## Known limitations
+On a phone:
 
-This is a course project, and some parts were kept simple on purpose:
-
-- **Admin sign‑in is a placeholder check in code**, not a table of admin users. See `adminLogin.aspx.cs`.
-- **Customer passwords are stored in plain text** in `customer_account.pass`. A real system would store salted hashes.
-- **There is no session.** The mobile number is entered again on each customer page instead of being carried from sign‑in.
-- **There is no seed data.** The script builds the schema only.
+![Dashboard, top-up form and admin console at phone width](docs/screenshots/mobile.png)
 
 ## Tech stack
 
-ASP.NET Web Forms · C# · .NET Framework 4.8 · SQL Server (T‑SQL) · LocalDB
+- **Database:** Microsoft SQL Server (MSSQL), T‑SQL views, functions, stored procedures and computed columns. Runs on LocalDB for development.
+- **Back end:** C# on ASP.NET Web Forms, .NET Framework 4.8, ADO.NET (`SqlConnection`, `SqlCommand`, `SqlDataAdapter`).
+- **Front end:** Server‑rendered HTML with one CSS file and a small vanilla JavaScript file. No frameworks.

@@ -22,13 +22,13 @@ namespace WebApplication1
 
             if (string.IsNullOrEmpty(nationalID))
             {
-                Label1.Text = "Please fill out the form";
+                Label1.Text = "Fill in every field.";
                 gvCashbackWallet.Visible = false;   
                 return;
             }
             if (!(int.TryParse(nationalID, out _)))
             {
-                Label1.Text = "Please enter a valid mumber format.";
+                Label1.Text = "Enter a valid number.";
                 gvCashbackWallet.Visible = false;
                 return;
             }

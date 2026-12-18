@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -18,31 +19,23 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <h1>Welcome to Telecom</h1>
-        <p class="lead">Manage a mobile line, its plans, wallet and rewards, or run the operator's reports.</p>
+        <div class="welcome">
+            <h1>Your line, your plans, your wallet.</h1>
+            <p class="lead">Check usage, pay for plans, collect cashback and redeem vouchers. Operator staff can review every account from the admin console.</p>
+        </div>
         <div class="doors">
             <section class="door">
-                <h3>Customer</h3>
-                <p>Check usage and plans, pay for your line, manage your wallet, and redeem voucher points.</p>
-                <button type="button" onclick="redirectToCustomerLogin()">Continue as a customer</button>
+                <h2>Customer</h2>
+                <p>Check usage and plans, pay for your line, manage your wallet and redeem voucher points.</p>
+                <div class="door-actions"><a class="button" href="CustomerAction.aspx">Continue as a customer</a></div>
             </section>
             <section class="door">
-                <h3>Administrator</h3>
+                <h2>Administrator</h2>
                 <p>Review accounts, plans, shops, support tickets, wallets and payment reports.</p>
-                <button type="button" onclick="redirectToAdminLogin()">Sign in as an admin</button>
+                <div class="door-actions"><a class="button secondary" href="adminLogin.aspx">Sign in as an admin</a></div>
             </section>
         </div>
     </form>
-
-    <script>
-        function redirectToAdminLogin() {
-            window.location.href = "adminLogin.aspx";
-        }
-
-        function redirectToCustomerLogin() {
-            window.location.href = "CustomerAction.aspx";
-        }
-    </script>
     </main>
 </body>
 </html>

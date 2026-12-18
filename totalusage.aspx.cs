@@ -29,7 +29,7 @@ namespace WebApplication1
             // Check if fields are empty
             if (string.IsNullOrWhiteSpace(moboiy) || string.IsNullOrWhiteSpace(loloiy))
             {
-                hello.Text = "Please fill in all.";
+                hello.Text = "Fill in every field.";
                 GridView1.Visible = false;
                 return;
             }
@@ -40,7 +40,7 @@ namespace WebApplication1
 
             if (!isValidDateTime2)
             {
-                hello.Text = "Please enter a valid date format.";
+                hello.Text = "Enter a valid date.";
                 GridView1.Visible = false;
                 return;
             }
@@ -48,7 +48,7 @@ namespace WebApplication1
             // Check if mobile number is valid
             if (moboiy.Length != 11)
             {
-                hello.Text = "Please enter a valid 11-digit mobile number.";
+                hello.Text = "Enter an 11-digit mobile number.";
                 GridView1.Visible = false;
                 return;
             }
@@ -69,7 +69,7 @@ namespace WebApplication1
                 // Check if data is returned
                 if (dt.Rows.Count == 0)
                 {
-                    hello.Text = "No results found.";
+                    hello.Text = "Nothing matches these details.";
                     GridView1.Visible = false;
                 }
                 else

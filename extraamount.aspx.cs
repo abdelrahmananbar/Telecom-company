@@ -35,8 +35,8 @@ namespace WebApplication1
 
             conn.Open();
             object result = java.ExecuteScalar();
-            if (result == null || mobn.Length != 11 || pname == "") { ss.Text = "invalid inputs try again"; }
-            else { ss.Text = "extra amount is " + result; }
+            if (result == null || mobn.Length != 11 || pname == "") { ss.Text = "Check the mobile number and plan name, then try again."; }
+            else { ss.Text = "Extra amount paid: " + result; }
             conn.Close();
         }
 

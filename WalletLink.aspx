@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,27 +21,19 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Wallet Link</h1>
-
-            <!-- Mobile number input section -->
-            <div class="form-group">
-                <asp:Label ID="Label2" runat="server" Text="Please enter a mobile number:"></asp:Label>
-                <asp:TextBox ID="TextBox1" runat="server"></asp:TextBox>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="adminPage.aspx">Admin console</a></nav>
+        <h1>Wallet link check</h1>
+        <p class="lead">Check whether a mobile number is linked to a wallet.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label2" runat="server" Text="Mobile number" AssociatedControlID="TextBox1"></asp:Label>
+                <asp:TextBox ID="TextBox1" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="off"></asp:TextBox>
             </div>
-
-            <!-- Check button -->
-            <div class="form-group">
-                <asp:Button ID="Button1" runat="server" Text="Check" CssClass="check-button" OnClick="Button1_Click1" />
-            </div>
-
-            <!-- Result message display -->
-            <asp:Label ID="Label3" runat="server" CssClass="result-label"></asp:Label>
-
-            <!-- Return to home page button -->
-            <div class="form-group">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home Page" CssClass="btn-back" OnClick="Button2_Click1" />
-            </div>
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click1" Text="Check" />
+        </div>
+        <asp:Label ID="Label3" runat="server" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click1" Text="Back to admin console" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

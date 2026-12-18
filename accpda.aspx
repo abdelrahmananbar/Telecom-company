@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 <body>
@@ -21,40 +22,27 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Accounts of a Specified Plan</h1>
-            <asp:Label ID="Label3" runat="server" Text="Accounts of Specified Plan"></asp:Label>
-
-            <!-- Plan ID Input -->
-            <div class="form-group">
-                <asp:Label ID="Label1" runat="server" Text="What plan ID do you want?" AssociatedControlID="mobo"></asp:Label>
-                <asp:TextBox ID="mobo" runat="server" CssClass="form-control"></asp:TextBox>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="adminPage.aspx">Admin console</a></nav>
+        <h1>Subscribers on a date</h1>
+        <asp:Label ID="Label3" runat="server" Text="Accounts that subscribed to a plan on a given date." CssClass="lead"></asp:Label>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label1" runat="server" Text="Plan ID" AssociatedControlID="mobo"></asp:Label>
+                <asp:TextBox ID="mobo" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
             </div>
-
-            <!-- Subscription Date Input -->
-            <div class="form-group">
-                <asp:Label ID="Label2" runat="server" Text="What is your subscription date (MM/DD/YYYY)?" AssociatedControlID="lolo"></asp:Label>
-                <asp:TextBox ID="lolo" runat="server" CssClass="form-control"></asp:TextBox>
+            <div class="field">
+                <asp:Label ID="Label2" runat="server" Text="Subscription date" AssociatedControlID="lolo"></asp:Label>
+                <asp:TextBox ID="lolo" runat="server" TextMode="Date"></asp:TextBox>
             </div>
-
-            <!-- Submit Button -->
-            <div class="button-container">
-                <asp:Button ID="Button1" runat="server" Text="Submit" OnClick="Button1_Click" />
-            </div>
-
-            <!-- Error or Success Message -->
-            <asp:Label ID="hello" runat="server" Text=""></asp:Label>
-
-            <!-- GridView for Displaying Data -->
-            <div class="grid-container">
-                <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="true" EmptyDataText="No results found." CssClass="table table-striped" Visible="false">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Search" />
+        </div>
+        <asp:Label ID="hello" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="true" Visible="false" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="Nothing matches these details.">
                 </asp:GridView>
-            </div>
-
-            <!-- Return to Home Page Button -->
-            <div class="button-container">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" CssClass="btn-back" />
-            </div>
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to admin console" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

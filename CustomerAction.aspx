@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -24,21 +25,19 @@
         <p class="lead">Sign in to manage your line, or browse plans and shops without signing in.</p>
         <div class="doors">
             <section class="door">
-                <h3>Your account</h3>
+                <h2>Your account</h2>
                 <p>Usage, payments, wallet, vouchers, benefits and support tickets for your mobile number.</p>
-                <asp:Button ID="btnLogin" runat="server" Text="Sign in" OnClick="btnLogin_Click" />
+                <div class="door-actions"><a class="button" href="login.aspx">Sign in</a></div>
             </section>
             <section class="door">
-                <h3>Browse</h3>
+                <h2>Browse</h2>
                 <p>Every service plan on offer, and the shops where vouchers can be redeemed.</p>
-                <div class="button-container">
-                    <asp:Button ID="btnViewServices" runat="server" Text="View service plans" OnClick="btnViewServices_Click" />
-                    <asp:Button ID="Button1" runat="server" CssClass="btn-secondary" Text="View shops" OnClick="Button1_Click" />
-                </div>
+                <div class="door-actions"><a class="button" href="DisplayAllServices.aspx">Service plans</a><a class="button secondary" href="Shops.aspx">Shops</a></div>
             </section>
         </div>
+
         <div class="page-actions">
-            <asp:Button ID="Button2" runat="server" CssClass="btn-back" Text="Back to start" OnClick="btnLogin2_Click" />
+            <a class="button secondary" href="Home%20Page.aspx">Back to start</a>
         </div>
     </form>
     </main>

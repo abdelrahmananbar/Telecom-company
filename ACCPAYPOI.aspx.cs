@@ -31,7 +31,7 @@ namespace WebApplication1
 
             if (Mobilok.Length != 11)
             {
-                hello.Text = "please enter an 11 bit number";
+                hello.Text = "Enter an 11-digit mobile number.";
                 GridView1.Visible = false;  
                 return;
             }

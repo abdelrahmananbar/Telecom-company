@@ -33,7 +33,7 @@ namespace WebApplication1
 
             if (string.IsNullOrWhiteSpace(moboy) || string.IsNullOrWhiteSpace(loloy))
             {
-                hello.Text = "Please fill in all.";
+                hello.Text = "Fill in every field.";
                 GridView1.Visible = false;
                 return;
             }
@@ -42,13 +42,13 @@ namespace WebApplication1
 
             if (!isValidDateTime2)
             {
-                hello.Text = "Please enter a valid date format.";
+                hello.Text = "Enter a valid date.";
                 GridView1.Visible = false;
                 return;
             }
             if (!(int.TryParse(moboy, out _)))
             {
-                hello.Text = "Please enter a valid mumber format.";
+                hello.Text = "Enter a valid number.";
                 GridView1.Visible = false;
                 return;
             }
@@ -69,7 +69,7 @@ namespace WebApplication1
 
             if (dt.Rows.Count == 0)
             {
-                hello.Text = "No results found.";
+                hello.Text = "Nothing matches these details.";
                 GridView1.Visible = false;
             }
             else

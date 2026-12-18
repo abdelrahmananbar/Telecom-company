@@ -30,7 +30,7 @@ namespace WebApplication1
             // Validate inputs
             if (string.IsNullOrWhiteSpace(planName) || string.IsNullOrWhiteSpace(startDate) || string.IsNullOrWhiteSpace(endDate))
             {
-                Label1.Text = "please fill the inputs";
+                Label1.Text = "Fill in every field.";
                 gvConsumption.Visible = false;
                 return;
             }
@@ -40,7 +40,7 @@ namespace WebApplication1
             bool isValidDateTime2 = DateTime.TryParse(endDate, out parsedDateTime2);
             if (!(isValidDateTime2&& isValidDateTime))
             {
-                Label1.Text = "Please enter a valid date format.";
+                Label1.Text = "Enter a valid date.";
                 gvConsumption.Visible=false;    
                 return;
             }

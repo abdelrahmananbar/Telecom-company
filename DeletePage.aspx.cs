@@ -28,18 +28,18 @@ namespace WebApplication1
             if (string.IsNullOrWhiteSpace(Mobilo) || string.IsNullOrWhiteSpace(plano))
             {
                 // Display an error message or handle the situation accordingly
-                Label4.Text = "Please fill in both wallet ID and plan ID.";
+                Label4.Text = "Enter both the mobile number and the plan ID.";
                 return;
             }
 
             if (Mobilo.Length != 11)
             {
-                Label4.Text = "please enter an 11 bit number";
+                Label4.Text = "Enter an 11-digit mobile number.";
                 return;
             }
             if (!(int.TryParse(plano, out _)))
             {
-                Label4.Text = "Please enter a valid mumber format.";
+                Label4.Text = "Enter a valid number.";
                 return;
             }
 
@@ -56,7 +56,7 @@ namespace WebApplication1
            playa.ExecuteNonQuery();
        
             conn.Close();
-            Label4.Text = "Deleted succesifully";
+            Label4.Text = "Benefits removed.";
         }
 
         protected void Button2_Click(object sender, EventArgs e)

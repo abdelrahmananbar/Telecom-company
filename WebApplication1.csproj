@@ -68,6 +68,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\site.css" />
+    <Content Include="Content\site.js" />
     <Content Include="account plans.aspx" />
     <Content Include="ACCPAYPOI.aspx" />
     <Content Include="accpda.aspx" />

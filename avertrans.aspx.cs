@@ -34,12 +34,12 @@ namespace WebApplication1
                 string.IsNullOrWhiteSpace(enddate))
             {
                 // Display an error message or handle the situation accordingly
-                hello.Text = "Please fill in all.";
+                hello.Text = "Fill in every field.";
                 return;
             }
             if (!(int.TryParse(walletID, out _)))
             {
-                hello.Text = "Please enter a valid mumber format.";
+                hello.Text = "Enter a valid number.";
                 return;
             }
 
@@ -51,7 +51,7 @@ namespace WebApplication1
 
             if(!(isValidDateTime && isValidDateTime2))
             {
-                hello.Text = "Please enter a valid date format";
+                hello.Text = "Enter a valid date.";
                 return;
             }
             accountLog.Parameters.AddWithValue("@walletID", walletID);
@@ -64,7 +64,7 @@ namespace WebApplication1
             int cashbackAmount = (result != DBNull.Value) ? Convert.ToInt32(result) : 0;  // ExecuteScalar is used for functions returning a single value
 
 
-            hello.Text = "Average number of transaction amount is: " + cashbackAmount.ToString();
+            hello.Text = "Average amount sent: " + cashbackAmount.ToString();
             conn.Close();
 
         }

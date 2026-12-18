@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,32 +21,22 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="form-container">
-            <h1>Voucher Details</h1>
-
-            <!-- Instruction Label -->
-            <asp:Label runat="server" Text="Voucher ID with the highest value will be displayed below. Please enter your mobile number." CssClass="label-style"></asp:Label>
-
-            <!-- Mobile Number Input -->
-            <div class="form-group">
-                <asp:TextBox ID="mobn" runat="server" CssClass="form-control" placeholder="Enter Mobile Number"></asp:TextBox>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Your highest-value voucher</h1>
+        <p class="lead">The voucher worth the most on your line.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label runat="server" Text="Mobile number" AssociatedControlID="mobn"></asp:Label>
+                <asp:TextBox ID="mobn" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
             </div>
-
-            <!-- Submit Button -->
-            <div class="form-group">
-                <asp:Button ID="Button1" runat="server" Text="Submit" OnClick="btnClick_submit" CssClass="btn-submit" />
-            </div>
-
-            <!-- Error Message -->
-            <asp:Label ID="lblError" runat="server" CssClass="error-label"></asp:Label>
-
-            <!-- Grid to Display Voucher Details -->
-            <div class="form-group">
-                <asp:GridView ID="vouch" runat="server" CssClass="gridview-style"></asp:GridView>
-            </div>
-
-            <!-- Return to Home Page Button -->
-            <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" CssClass="btn-back" />
+            <asp:Button ID="Button1" runat="server" OnClick="btnClick_submit" Text="Find voucher" />
+        </div>
+        <asp:Label ID="lblError" runat="server" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="vouch" runat="server" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="Nothing matches these details."></asp:GridView>
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

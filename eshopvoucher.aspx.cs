@@ -27,7 +27,7 @@ namespace WebApplication1
             if (dt.Rows.Count == 0 || dt.Columns.Count == 0)
             {
                 // If no data, display "Not Available"
-                Label2.Text = "Not Information Available";
+                Label2.Text = "There is nothing to show yet.";
             }
             else
             {

@@ -44,7 +44,7 @@ namespace WebApplication1
                 lblError.Text = "";
                 vouch.Visible = true;
             }
-            else { lblError.Text = "invalid input try again";
+            else { lblError.Text = "Check the mobile number and try again.";
                 vouch.Visible = false;
             }
             reader.Close();

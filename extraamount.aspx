@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,33 +21,24 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="form-container">
-            <h1>Extra Amount</h1>
-
-            <!-- Success Label -->
-            <div class="form-group">
-                <asp:Label ID="ss" runat="server" CssClass="label-success"></asp:Label>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Extra plan amount</h1>
+        <p class="lead">How much you paid above a plan's price.</p>
+        <div class="panel">
+            <div class="field">
+                <label for="mob">Mobile number</label>
+                <asp:TextBox ID="mob" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
             </div>
-
-            <!-- Mobile Number Input -->
-            <div class="form-group">
-                <asp:TextBox ID="mob" runat="server" CssClass="form-control" placeholder="Enter mobile number"></asp:TextBox>
+            <div class="field">
+                <label for="plan">Plan name</label>
+                <asp:TextBox ID="plan" runat="server"></asp:TextBox>
+                <p class="hint">Use the plan name exactly as it appears in <a href="DisplayAllServices.aspx">Service plans</a>.</p>
             </div>
-
-            <!-- Plan Name Input -->
-            <div class="form-group">
-                <asp:TextBox ID="plan" runat="server" CssClass="form-control" placeholder="Enter plan name"></asp:TextBox>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="form-group">
-                <asp:Button ID="Button1" runat="server" Text="Submit" OnClick="btnSubmit_Click" CssClass="btn-submit" />
-            </div>
-
-            <!-- Return to Home Button -->
-            <div class="form-group">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" CssClass="btn-back" />
-            </div>
+            <asp:Button ID="Button1" runat="server" OnClick="btnSubmit_Click" Text="Show extra amount" />
+        </div>
+        <asp:Label ID="ss" runat="server" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

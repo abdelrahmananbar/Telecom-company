@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 <body>
@@ -21,20 +22,23 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Enter Mobile for Service Plans</h1>
-            <div class="input-container">
-                <asp:Label ID="Label1" runat="server" Text="Enter mobile"></asp:Label>
-                <asp:TextBox ID="TextBox1" runat="server"></asp:TextBox>
-                <asp:Button ID="Button2" runat="server" Text="Login" OnClick="Button1" />
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Plans from the last 5 months</h1>
+        <p class="lead">Service plans you subscribed to in the last five months.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label1" runat="server" Text="Mobile number" AssociatedControlID="TextBox1"></asp:Label>
+                <asp:TextBox ID="TextBox1" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
             </div>
-            <div class="grid-container">
-                <asp:GridView ID="GridView1" runat="server">
+            <asp:Button ID="Button2" runat="server" OnClick="Button1" Text="Show plans" />
+        </div>
+        <asp:Label ID="Label2" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="GridView1" runat="server" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="Nothing matches these details.">
                 </asp:GridView>
-            </div>
-            <asp:Label ID="Label2" runat="server" Text=""></asp:Label>
-            <br />
-            <asp:Button ID="Button3" runat="server" Text="Return to Home Page" OnClick="Button3_Click" CssClass="btn-back" />
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button3" runat="server" OnClick="Button3_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

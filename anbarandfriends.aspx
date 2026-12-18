@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,41 +21,27 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="form-container">
-            <!-- Page Title -->
-            <h1>Cashback</h1>
-            <p class="lead">See the cashback a payment added to your wallet.</p>
-
-            <!-- Mobile Number Input -->
-            <p>
-                <label for="mobdepp">Enter Mobile Number:</label><br>
-                <asp:TextBox ID="mobdepp" runat="server" Placeholder="Enter Mobile Number"></asp:TextBox>
-            </p>
-
-            <!-- Payment ID Input -->
-            <p>
-                <label for="payid">Enter Payment ID:</label><br>
-                <asp:TextBox ID="payid" runat="server" Placeholder="Enter Payment ID"></asp:TextBox>
-            </p>
-
-            <!-- Benefit ID Input -->
-            <p>
-                <label for="befid">Enter Benefit ID:</label><br>
-                <asp:TextBox ID="befid" runat="server" Placeholder="Enter Benefit ID"></asp:TextBox>
-            </p>
-
-            <!-- Count Button -->
-            <p>
-                <asp:Button ID="count" runat="server" CssClass="button" OnClick="county" Text="Count" />
-            </p>
-
-            <!-- Success/Failure Message -->
-            <asp:Label ID="result" runat="server" CssClass="message-label" Text=""></asp:Label>
-
-            <!-- Return to Home Page Button -->
-            <p>
-                <asp:Button ID="Button1" runat="server" CssClass="btn-back" Text="Return to Home Page" OnClick="Button1_Click" />
-            </p>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Wallet cashback from a payment</h1>
+        <p class="lead">Credit 10% of a successful payment to your wallet as cashback.</p>
+        <div class="panel">
+            <div class="field">
+                <label for="mobdepp">Mobile number</label>
+                <asp:TextBox ID="mobdepp" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
+            </div>
+            <div class="field">
+                <label for="payid">Payment ID</label>
+                <asp:TextBox ID="payid" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
+            </div>
+            <div class="field">
+                <label for="befid">Benefit ID</label>
+                <asp:TextBox ID="befid" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
+            </div>
+            <asp:Button ID="count" runat="server" OnClick="county" Text="Get cashback" />
+        </div>
+        <asp:Label ID="result" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

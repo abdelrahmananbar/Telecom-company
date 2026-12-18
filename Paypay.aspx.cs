@@ -29,7 +29,7 @@ namespace WebApplication1
             // Check if any input is blank
             if (string.IsNullOrEmpty(mob) || string.IsNullOrEmpty(amountStr) || string.IsNullOrEmpty(paymentMethod))
             {
-                rechargeMessage.Text = "All fields must be filled out.";
+                rechargeMessage.Text = "Fill in every field.";
                 rechargeMessage.ForeColor = System.Drawing.Color.Red;
                 return; // Exit the function if inputs are blank
             }
@@ -38,13 +38,13 @@ namespace WebApplication1
             decimal amount = 0;
             if (!decimal.TryParse(amountStr, out amount) || amount <= 0)
             {
-                rechargeMessage.Text = "Please enter a valid amount greater than zero.";
+                rechargeMessage.Text = "Enter an amount greater than zero.";
                 rechargeMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
             if(!(paymentMethod=="cash"|| paymentMethod == "credit"))
             {
-                rechargeMessage.Text = "enter 'cash' or 'credit' ";
+                rechargeMessage.Text = "Enter cash or credit as the payment method.";
                 rechargeMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
@@ -78,24 +78,24 @@ namespace WebApplication1
                     if (rowsUpdated > 0)
                     {
                         // Success message after recharge
-                        rechargeMessage.Text = "Recharge successful. Your balance has been updated.";
+                        rechargeMessage.Text = "Top-up successful. Your balance has been updated.";
                         rechargeMessage.ForeColor = System.Drawing.Color.Green;
                     }
                     else
                     {
-                        rechargeMessage.Text = "Error updating balance. Please try again.";
+                        rechargeMessage.Text = "The balance could not be updated. Try again.";
                         rechargeMessage.ForeColor = System.Drawing.Color.Red;
                     }
                 }
                 else
                 {
-                    rechargeMessage.Text = "Error processing payment. Please try again.";
+                    rechargeMessage.Text = "The payment could not be processed. Try again.";
                     rechargeMessage.ForeColor = System.Drawing.Color.Red;
                 }
             }
             catch (Exception ex)
             {
-                rechargeMessage.Text = "An error occurred: check the number ";
+                rechargeMessage.Text = "Something went wrong. Check the mobile number. ";
                 rechargeMessage.ForeColor = System.Drawing.Color.Red;
             }
             finally

@@ -21,7 +21,7 @@ namespace WebApplication1
             string mobileNumber = txtMobileNumber.Text.Trim();
             if (mobileNumber.Length != 11)
             {
-                Label1.Text = "Please enter a valid 11 biit number";
+                Label1.Text = "Enter an 11-digit mobile number.";
                 gvUsagePlan.Visible = false;   
                 return;
             }

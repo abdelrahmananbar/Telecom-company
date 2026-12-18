@@ -40,7 +40,7 @@ namespace WebApplication1
             // Validate mobile number length
             if (mobileNumber.Length != 11)
             {
-                Label3.Text = "Enter a phone number consisting of 11 digits!";
+                Label3.Text = "Enter an 11-digit mobile number.";
                 return;
             }
 

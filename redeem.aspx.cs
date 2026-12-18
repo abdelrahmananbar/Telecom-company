@@ -28,20 +28,20 @@ namespace WebApplication1
             // Validate inputs
             if (string.IsNullOrEmpty(mob) || string.IsNullOrEmpty(voc))
             {
-                redemptionMessage.Text = "Please enter both mobile number and voucher ID.";
+                redemptionMessage.Text = "Enter both the mobile number and the voucher ID.";
                 redemptionMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
             if (mob.Length != 11)
             {
-                redemptionMessage.Text = "Please enter a Valid MoNumber";
+                redemptionMessage.Text = "Enter an 11-digit mobile number.";
                 redemptionMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
 
             if (!int.TryParse(voc, out _))
             {
-                redemptionMessage.Text = "Please enter a valid number format.";
+                redemptionMessage.Text = "Enter a valid number.";
                 redemptionMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }
@@ -70,13 +70,13 @@ namespace WebApplication1
                 }
                 else
                 {
-                    redemptionMessage.Text = "Not enough points to redeem the voucher or voucher has expired.";
+                    redemptionMessage.Text = "This voucher needs more points than the line has, or it has expired.";
                     redemptionMessage.ForeColor = System.Drawing.Color.Orange;
                 }
             }
             catch (SqlException ex)
             {
-                redemptionMessage.Text = "An error occurred while redeeming the voucher: " + ex.Message;
+                redemptionMessage.Text = "The voucher could not be redeemed: " + ex.Message;
                 redemptionMessage.ForeColor = System.Drawing.Color.Red;
             }
             finally

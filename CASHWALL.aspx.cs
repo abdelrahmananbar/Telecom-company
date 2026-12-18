@@ -30,12 +30,12 @@ namespace WebApplication1
             if (string.IsNullOrWhiteSpace(walletID) || string.IsNullOrWhiteSpace(planID))
             {
                 // Display an error message or handle the situation accordingly
-                hello.Text = "Please fill in both wallet ID and plan ID.";
+                hello.Text = "Enter both the wallet ID and the plan ID.";
                 return;
             }
             if (!((int.TryParse(walletID, out _))&& (int.TryParse(planID, out _))))
             {
-                hello.Text = "Please enter a valid mumber format.";
+                hello.Text = "Enter a valid number.";
                 return;
             }
 
@@ -48,7 +48,7 @@ namespace WebApplication1
             int cashbackAmount = (result != DBNull.Value) ? Convert.ToInt32(result) : 0;  // ExecuteScalar is used for functions returning a single value
 
 
-            hello.Text = "Cashback Amount: " + cashbackAmount.ToString();
+            hello.Text = "Cashback received: " + cashbackAmount.ToString();
             conn.Close();
 
 

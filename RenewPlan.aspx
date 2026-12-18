@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,37 +21,34 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="form-container">
-            <h1>Renew Your Plan</h1>
-
-            <asp:Label ID="Label1" runat="server" Text="Enter Mobile"></asp:Label>
-            <asp:TextBox ID="TextBox1" runat="server"></asp:TextBox>
-
-            <asp:Label ID="Label2" runat="server" Text="Enter Amount"></asp:Label>
-            <asp:TextBox ID="TextBox2" runat="server"></asp:TextBox>
-
-            <asp:Label ID="Label3" runat="server" Text="Enter Plan ID"></asp:Label>
-            <asp:TextBox ID="TextBox3" runat="server"></asp:TextBox>
-
-            <asp:Label ID="Label4" runat="server" Text="Choose a Payment Method"></asp:Label>
-            <div class="radio-list">
-                <asp:RadioButtonList ID="RadioButtonList1" runat="server">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Renew a plan</h1>
+        <p class="lead">Pay for a plan. When the amount covers the price, the subscription becomes active; otherwise it goes on hold.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label1" runat="server" Text="Mobile number" AssociatedControlID="TextBox1"></asp:Label>
+                <asp:TextBox ID="TextBox1" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
+            </div>
+            <div class="field">
+                <asp:Label ID="Label3" runat="server" Text="Plan ID" AssociatedControlID="TextBox3"></asp:Label>
+                <asp:TextBox ID="TextBox3" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
+            </div>
+            <div class="field">
+                <asp:Label ID="Label2" runat="server" Text="Amount (EGP)" AssociatedControlID="TextBox2"></asp:Label>
+                <asp:TextBox ID="TextBox2" runat="server" TextMode="Number" min="0" step="0.1"></asp:TextBox>
+            </div>
+            <div class="field" role="radiogroup" aria-labelledby="Label4">
+                <asp:Label ID="Label4" runat="server" Text="Payment method" CssClass="field-label"></asp:Label>
+                <asp:RadioButtonList ID="RadioButtonList1" runat="server" CssClass="choices" RepeatLayout="Flow" RepeatDirection="Horizontal">
                     <asp:ListItem Text="Cash" Value="cash" />
                     <asp:ListItem Text="Credit" Value="credit" />
                 </asp:RadioButtonList>
             </div>
-
-            <asp:Button ID="Button1" runat="server" Text="Renew" OnClick="Button2click" CssClass="button" />
-
-            <br />
-            <br />
-            <br />
-
-            <asp:Label ID="Label5" runat="server" CssClass="message" Text=""></asp:Label>
-            <br />
-            <br />
-            <br />
-            <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" CssClass="btn-back" />
+            <asp:Button ID="Button1" runat="server" OnClick="Button2click" Text="Renew plan" />
+        </div>
+        <asp:Label ID="Label5" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

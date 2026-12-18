@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,27 +21,22 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div>
-            <h1>Cashback Wallet - Customer</h1>
-
-            <!-- National ID Input -->
-            <asp:Label ID="lblNationalID" runat="server" Text="National ID: " AssociatedControlID="txtNationalID"></asp:Label>
-            <br />
-            <asp:TextBox ID="txtNationalID" runat="server" Placeholder="Enter National ID"></asp:TextBox>
-            <br />
-
-            <!-- Submit Button -->
-            <asp:Button ID="btnSubmit" runat="server" CssClass="aspNet-Button" Text="Get Cashback Details" OnClick="btnSubmit_Click" />
-            <br />
-            <asp:Label ID="Label1" runat="server" Text=""></asp:Label>
-            <br />
-
-            <!-- Grid to Display Results -->
-            <asp:GridView ID="gvCashbackWallet" runat="server" CssClass="grid-view" AutoGenerateColumns="True" />
-
-            <!-- Return to Home Page Button -->
-            <asp:Button ID="Button1" runat="server" Text="Return to Home Page" OnClick="Button1_Click" CssClass="btn-back" />
-            <br />
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Cashback in your wallet</h1>
+        <p class="lead">Every cashback payment credited to your wallet.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="lblNationalID" runat="server" Text="National ID" AssociatedControlID="txtNationalID"></asp:Label>
+                <asp:TextBox ID="txtNationalID" runat="server" inputmode="numeric" autocomplete="off"></asp:TextBox>
+            </div>
+            <asp:Button ID="btnSubmit" runat="server" OnClick="btnSubmit_Click" Text="Show cashback" />
+        </div>
+        <asp:Label ID="Label1" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="gvCashbackWallet" runat="server" AutoGenerateColumns="True" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="Nothing matches these details." />
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,32 +21,19 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Update Earned Points</h1>
-
-            <!-- Description label -->
-            <div class="form-group">
-                <asp:Label ID="Label2" runat="server" Text="Update the total number of earned points"></asp:Label>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="adminPage.aspx">Admin console</a></nav>
+        <h1>Recalculate points</h1>
+        <asp:Label ID="Label2" runat="server" Text="Add up the points a mobile number earned from its payments and save the new total." CssClass="lead"></asp:Label>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label1" runat="server" Text="Mobile number" AssociatedControlID="TextBox1"></asp:Label>
+                <asp:TextBox ID="TextBox1" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="off"></asp:TextBox>
             </div>
-
-            <!-- Input field for mobile number -->
-            <div class="form-group">
-                <asp:Label ID="Label1" runat="server" Text="Insert the mobile number"></asp:Label>
-                <asp:TextBox ID="TextBox1" runat="server"></asp:TextBox>
-            </div>
-
-            <!-- Button to show points -->
-            <div class="form-group">
-                <asp:Button ID="Button1" runat="server" Text="Show" OnClick="Button1_Click" />
-            </div>
-
-            <!-- Result display -->
-            <asp:Label ID="hello" runat="server" CssClass="result-label"></asp:Label>
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Update points" />
         </div>
-
-        <!-- Return to Home page button -->
-        <div class="form-group">
-            <asp:Button ID="Button2" runat="server" Text="Return to Home page" OnClick="Button2_Click" CssClass="btn-back" />
+        <asp:Label ID="hello" runat="server" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to admin console" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

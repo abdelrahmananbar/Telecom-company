@@ -27,7 +27,7 @@ namespace WebApplication1
 
             if (moboky.Length != 11)
             {
-                hello.Text = "please enter a valid 11 number";
+                hello.Text = "Enter an 11-digit mobile number.";
                 lala.Visible = false;
                 return;
             }

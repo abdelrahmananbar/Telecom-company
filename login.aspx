@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,28 +21,22 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Customer Login</h1>
-
-            <!-- Admin UserName Input -->
-            <div class="form-group">
-                <asp:Label ID="Label1" runat="server" Text="Customer Username:" AssociatedControlID="adminUser"></asp:Label>
-                <asp:TextBox ID="adminUser" runat="server"></asp:TextBox>
+        <div class="auth">
+            <h1>Sign in to your account</h1>
+            <p class="lead">Use the mobile number and password of your line.</p>
+            <div class="panel">
+                <div class="field">
+                    <asp:Label ID="Label1" runat="server" AssociatedControlID="adminUser" Text="Mobile number"></asp:Label>
+                    <asp:TextBox ID="adminUser" runat="server" CssClass="js-mobile" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="username"></asp:TextBox>
+                </div>
+                <div class="field">
+                    <asp:Label ID="Label2" runat="server" AssociatedControlID="adminPass" Text="Password"></asp:Label>
+                    <asp:TextBox ID="adminPass" runat="server" TextMode="Password" autocomplete="current-password"></asp:TextBox>
+                </div>
+                <asp:Label ID="Label3" runat="server" Text="" CssClass="msg"></asp:Label>
+                <asp:Button ID="adminSign" runat="server" OnClick="adminSign_Click" Text="Sign in" />
             </div>
-
-            <!-- Admin Password Input -->
-            <div class="form-group">
-                <asp:Label ID="Label2" runat="server" Text="Customer Password:" AssociatedControlID="adminPass"></asp:Label>
-                <asp:TextBox ID="adminPass" runat="server" TextMode="Password"></asp:TextBox>
-                <asp:Label ID="Label3" runat="server" Text=""></asp:Label>
-            </div>
-
-            <!-- Sign In Button -->
-            <asp:Button ID="adminSign" runat="server" Text="Sign In" CssClass="btn" OnClick="adminSign_Click" />
-            <br />
-            
-            <!-- Return to Previous Page Button -->
-            <asp:Button ID="Button1" runat="server" Text="Return to Previous Page" CssClass="btn-back" OnClick="btnReturn_Click" />
+            <asp:Button ID="Button1" runat="server" OnClick="btnReturn_Click" Text="Back to customer portal" CssClass="btn-link" />
         </div>
     </form>
     </main>

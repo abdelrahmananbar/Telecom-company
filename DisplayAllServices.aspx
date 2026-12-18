@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,10 +21,14 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>All Available Service Plans</h1>
-            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Return to Main Customer Page" CssClass="btn-back" />
-            <asp:GridView ID="gvServicePlans" runat="server" AutoGenerateColumns="True" CssClass="table table-striped" />
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="CustomerAction.aspx">Customer portal</a></nav>
+        <h1>Service plans</h1>
+        <p class="lead">Every plan on offer, with its price and what it includes.</p>
+        <div class="table-wrap">
+            <asp:GridView ID="gvServicePlans" runat="server" AutoGenerateColumns="True" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="There is nothing to show yet." />
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to customer portal" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

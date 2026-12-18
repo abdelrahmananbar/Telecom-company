@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,28 +21,22 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div>
-            <div class="form-container">
-                <h1>Top 10 Payment Details</h1>
-                <asp:Label runat="server" Text="Top 10 successful payments will appear below" CssClass="label-style"></asp:Label>
-                
-                <div class="form-group">
-                    <asp:TextBox ID="mobn" runat="server" CssClass="form-control" placeholder="Enter Mobile Number"></asp:TextBox>
-                </div>
-
-                <div class="form-group">
-                    <asp:Button ID="Button1" runat="server" Text="Submit" OnClick="btnClick_submit" CssClass="btn-submit" />
-                </div>
-
-                <asp:Label ID="lblError" runat="server" CssClass="error-label"></asp:Label>
-
-                <div class="form-group">
-                    <asp:GridView ID="vouch" runat="server" CssClass="gridview-style"></asp:GridView>
-                    <br />
-                    <asp:Button ID="Button2" runat="server" Text="Return to Home Page" CssClass="btn-back" OnClick="Button2_Click" />
-                    <br />
-                </div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Top successful payments</h1>
+        <p class="lead">Your ten largest successful payments.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label runat="server" Text="Mobile number" AssociatedControlID="mobn"></asp:Label>
+                <asp:TextBox ID="mobn" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
             </div>
+            <asp:Button ID="Button1" runat="server" OnClick="btnClick_submit" Text="Show payments" />
+        </div>
+        <asp:Label ID="lblError" runat="server" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="vouch" runat="server" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="Nothing matches these details."></asp:GridView>
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

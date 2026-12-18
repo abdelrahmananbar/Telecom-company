@@ -26,7 +26,7 @@ namespace WebApplication1
             string adminPas = adminPass.Text;
             if (string.IsNullOrWhiteSpace(adminUse) || string.IsNullOrWhiteSpace(adminPas))
             {
-                Label3.Text = "Please fill in all.";
+                Label3.Text = "Fill in every field.";
                 return;
             }
 
@@ -36,7 +36,7 @@ namespace WebApplication1
             }
             else
             {
-                Label3.Text = "Invalid Credintals";
+                Label3.Text = "The username or password is incorrect.";
             }
         }
     }

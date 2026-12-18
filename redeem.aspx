@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,33 +21,23 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="form-container">
-            <!-- Page Title -->
-            <h1>Redemption Page</h1>
-            <p class="lead">Exchange your points for a voucher.</p>
-
-            <!-- Mobile Number Input -->
-            <p>
-                <asp:TextBox ID="mobilenumber" runat="server" Placeholder="Enter Mobile Number"></asp:TextBox>
-            </p>
-
-            <!-- Voucher Input -->
-            <p>
-                <asp:TextBox ID="voucher" runat="server" Placeholder="Enter Voucher ID"></asp:TextBox>
-            </p>
-
-            <!-- Redeem Button -->
-            <p>
-                <asp:Button ID="redeemButton" runat="server" CssClass="button" Text="Redeem" OnClick="redeem1" />
-            </p>
-
-            <!-- Redemption Message -->
-            <asp:Label ID="redemptionMessage" runat="server" CssClass="message-label" Text=""></asp:Label>
-
-            <!-- Return to Home Page Button -->
-            <p>
-                <asp:Button ID="Button1" runat="server" CssClass="btn-back" Text="Return to Home Page" OnClick="Button1_Click" />
-            </p>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Redeem a voucher</h1>
+        <p class="lead">Spend your points on a voucher. The points are taken from your line when it is redeemed.</p>
+        <div class="panel">
+            <div class="field">
+                <label for="mobilenumber">Mobile number</label>
+                <asp:TextBox ID="mobilenumber" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
+            </div>
+            <div class="field">
+                <label for="voucher">Voucher ID</label>
+                <asp:TextBox ID="voucher" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
+            </div>
+            <asp:Button ID="redeemButton" runat="server" OnClick="redeem1" Text="Redeem voucher" />
+        </div>
+        <asp:Label ID="redemptionMessage" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

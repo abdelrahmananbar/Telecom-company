@@ -26,7 +26,7 @@ namespace WebApplication1
 
             if (!(int.TryParse(nat, out _)))
             {
-                lblError.Text = "Please enter a valid mumber format.";
+                lblError.Text = "Enter a valid number.";
                 sos.Visible = false;
                 return;
             }
@@ -55,7 +55,7 @@ namespace WebApplication1
                 sos.Visible = true;
                 lblError.Text = "";
             }
-            else { lblError.Text = "invalid input"; }
+            else { lblError.Text = "Check the national ID and try again."; }
             reader.Close();
             conn.Close();
         }

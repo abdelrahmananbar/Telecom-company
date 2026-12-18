@@ -26,7 +26,7 @@ namespace WebApplication1
             string x = TextBox1.Text;
             if (x.Length != 11)
             {
-                Label2.Text = "please enter a 11 bit number";
+                Label2.Text = "Enter an 11-digit mobile number.";
                 GridView1.Visible = false;  
                 return;
             }
@@ -42,7 +42,7 @@ namespace WebApplication1
             if (dt.Rows.Count == 0 || dt.Columns.Count == 0)
             {
                 // If no data, display "Not Available"
-                Label2.Text = "Not Available";
+                Label2.Text = "There is nothing to show yet.";
                 GridView1 .Visible = false; 
             }
             else

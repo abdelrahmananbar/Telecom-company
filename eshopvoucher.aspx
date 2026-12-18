@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
 <body>
@@ -21,17 +22,16 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Eshop Vouchers</h1>
-            <asp:Label ID="Label1" runat="server" Text="Eshop Vouchers"></asp:Label>
-            <div class="grid-container">
-                <asp:GridView ID="anbar" runat="server" CssClass="table table-bordered table-striped">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="adminPage.aspx">Admin console</a></nav>
+        <h1>E-shop vouchers</h1>
+        <asp:Label ID="Label1" runat="server" Text="Online shops and the vouchers redeemed at each one." CssClass="lead"></asp:Label>
+        <asp:Label ID="Label2" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="anbar" runat="server" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="There is nothing to show yet.">
                 </asp:GridView>
-            </div>
-            <asp:Label ID="Label2" runat="server" Text=""></asp:Label>
-            <div class="button-container">
-                <asp:Button ID="Button1" runat="server" Text="Return to Home Page" OnClick="Button1_Click" CssClass="btn-back" />
-            </div>
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to admin console" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

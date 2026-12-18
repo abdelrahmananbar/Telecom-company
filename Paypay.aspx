@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,41 +21,28 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="form-container">
-            <!-- Page Title -->
-            <h1>Payment Page</h1>
-            <p class="lead">Top up the balance of a mobile line.</p>
-
-            <!-- Mobile Number Input -->
-            <p>
-                <label for="mobnom">Enter Mobile Number:</label><br>
-                <asp:TextBox ID="mobnom" runat="server" Placeholder="Enter Mobile Number"></asp:TextBox>
-            </p>
-
-            <!-- Amount Input -->
-            <p>
-                <label for="amount">Enter Amount:</label><br>
-                <asp:TextBox ID="aamount" runat="server" Placeholder="Enter Amount"></asp:TextBox>
-            </p>
-
-            <!-- Payment Method Input -->
-            <p>
-                <label for="payment_method">Enter Payment Method:</label><br>
-                <asp:TextBox ID="payment_method" runat="server" Placeholder="Enter Payment Method"></asp:TextBox>
-            </p>
-
-            <!-- Recharge Button -->
-            <p>
-                <asp:Button ID="sendit" runat="server" CssClass="button" OnClick="payplop" Text="Recharge" />
-            </p>
-
-            <!-- Success/Failure Message -->
-            <asp:Label ID="rechargeMessage" runat="server" CssClass="message-label" Text=""></asp:Label>
-
-            <!-- Return to Home Page Button -->
-            <p>
-                <asp:Button ID="Button1" runat="server" CssClass="btn-back" Text="Return to Home Page" OnClick="Button1_Click" />
-            </p>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Top up your balance</h1>
+        <p class="lead">Add credit to a mobile line.</p>
+        <div class="panel">
+            <div class="field">
+                <label for="mobnom">Mobile number</label>
+                <asp:TextBox ID="mobnom" runat="server" MaxLength="11" inputmode="numeric" placeholder="01XXXXXXXXX" CssClass="js-mobile" autocomplete="tel-national"></asp:TextBox>
+            </div>
+            <div class="field">
+                <label for="aamount">Amount (EGP)</label>
+                <asp:TextBox ID="aamount" runat="server" TextMode="Number" min="0" step="0.1"></asp:TextBox>
+            </div>
+            <div class="field">
+                <label for="payment_method">Payment method</label>
+                <asp:TextBox ID="payment_method" runat="server" list="payment-methods" autocomplete="off" placeholder="cash or credit"></asp:TextBox>
+                <datalist id="payment-methods"><option value="cash"></option><option value="credit"></option></datalist>
+            </div>
+            <asp:Button ID="sendit" runat="server" OnClick="payplop" Text="Top up" />
+        </div>
+        <asp:Label ID="rechargeMessage" runat="server" Text="" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

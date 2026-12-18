@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -21,17 +22,14 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <h1>Your benefits</h1>
-        <div>
-            <div class="gridview-container">
-                <!-- Apply the custom style class to the Label -->
-                <asp:Label ID="Label1" runat="server" Text="Benefits" CssClass="label-style"></asp:Label>
-                <asp:GridView ID="sasa" runat="server" CssClass="gridview-style"></asp:GridView>
-                <br />
-                <br />
-                <!-- Apply the custom button style -->
-                <asp:Button ID="Button1" runat="server" Text="Return to Home Page" OnClick="Button1_Click" CssClass="btn-back" />
-            </div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="Customer%20Web%20Page.aspx">Your account</a></nav>
+        <h1>Active benefits</h1>
+        <asp:Label ID="Label1" runat="server" Text="Every benefit that is active right now." CssClass="lead"></asp:Label>
+        <div class="table-wrap">
+            <asp:GridView ID="sasa" runat="server" GridLines="None" EmptyDataRowStyle-CssClass="empty" EmptyDataText="There is nothing to show yet."></asp:GridView>
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Back to your account" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

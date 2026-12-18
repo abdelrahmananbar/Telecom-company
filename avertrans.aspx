@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <link href="Content/site.css" rel="stylesheet" />
+    <script src="Content/site.js" defer="defer"></script>
 </head>
 <body>
     <header class="topbar">
@@ -20,32 +21,27 @@
     </header>
     <main class="page">
     <form id="form1" runat="server">
-        <div class="container">
-            <h1>Average Transaction</h1>
-            <div class="form-group">
-                <asp:Label ID="Label1" runat="server" Text="Enter the wallet ID" AssociatedControlID="TextBox1"></asp:Label>
-                <asp:TextBox ID="TextBox1" runat="server" CssClass="form-control"></asp:TextBox>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="adminPage.aspx">Admin console</a></nav>
+        <h1>Average transfer</h1>
+        <p class="lead">The average amount a wallet sent to other wallets between two dates.</p>
+        <div class="panel">
+            <div class="field">
+                <asp:Label ID="Label1" runat="server" Text="Wallet ID" AssociatedControlID="TextBox1"></asp:Label>
+                <asp:TextBox ID="TextBox1" runat="server" TextMode="Number" min="1" step="1"></asp:TextBox>
             </div>
-
-            <div class="form-group">
-                <asp:Label ID="Label2" runat="server" Text="Enter start date in MM/DD/YYYY" AssociatedControlID="TextBox2"></asp:Label>
-                <asp:TextBox ID="TextBox2" runat="server" CssClass="form-control"></asp:TextBox>
+            <div class="field">
+                <asp:Label ID="Label2" runat="server" Text="From" AssociatedControlID="TextBox2"></asp:Label>
+                <asp:TextBox ID="TextBox2" runat="server" TextMode="Date"></asp:TextBox>
             </div>
-
-            <div class="form-group">
-                <asp:Label ID="Label3" runat="server" Text="Enter end date in MM/DD/YYYY" AssociatedControlID="TextBox3"></asp:Label>
-                <asp:TextBox ID="TextBox3" runat="server" CssClass="form-control"></asp:TextBox>
+            <div class="field">
+                <asp:Label ID="Label3" runat="server" Text="To" AssociatedControlID="TextBox3"></asp:Label>
+                <asp:TextBox ID="TextBox3" runat="server" TextMode="Date"></asp:TextBox>
             </div>
-
-            <div class="form-group">
-                <asp:Button ID="Button1" runat="server" Text="Show" OnClick="Button1_Click" CssClass="form-control" />
-            </div>
-
-            <asp:Label ID="hello" runat="server" CssClass="result-label"></asp:Label>
-            
-            <div class="form-group">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" CssClass="btn-back" />
-            </div>
+            <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="Show average" />
+        </div>
+        <asp:Label ID="hello" runat="server" CssClass="msg"></asp:Label>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" OnClick="Button2_Click" Text="Back to admin console" CssClass="btn-back" formnovalidate="formnovalidate" />
         </div>
     </form>
     </main>

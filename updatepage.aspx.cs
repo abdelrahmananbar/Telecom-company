@@ -30,7 +30,7 @@ namespace WebApplication1
 
             if (mobileNum.Length != 11)
             {
-                hello.Text = " Please enter an 11-digit mobile number.";
+                hello.Text = "Enter an 11-digit mobile number.";
                 return;
             }
 
@@ -48,7 +48,7 @@ namespace WebApplication1
             object result = getPoints.ExecuteScalar();
             int updatedPoints = (result != DBNull.Value) ? Convert.ToInt32(result) : 0;
 
-            hello.Text = "Updated points for mobile number " + mobileNum + " are: " + updatedPoints.ToString();
+            hello.Text = "Points for " + mobileNum + " are now " + updatedPoints.ToString();
             conn.Close();
         }
 
