@@ -9,32 +9,9 @@ namespace WebApplication1
 {
     public partial class CustomerAction : System.Web.UI.Page
     {
+        // This page only links to other pages, so it has no server-side logic.
         protected void Page_Load(object sender, EventArgs e)
         {
-        }
-
-        // Event handler for the "View All Services" button
-        protected void btnViewServices_Click(object sender, EventArgs e)
-        {
-            // Redirect to the "View Services" page
-            Response.Redirect("DisplayAllServices.aspx");
-        }
-
-        // Event handler for the "Login" button
-        protected void btnLogin_Click(object sender, EventArgs e)
-        {
-            // Redirect to the "Login" page
-            Response.Redirect("login.aspx");
-        }
-
-        protected void Button1_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("Shops.aspx");
-        }
-
-        protected void btnLogin2_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("Home Page.aspx");
         }
     }
 }

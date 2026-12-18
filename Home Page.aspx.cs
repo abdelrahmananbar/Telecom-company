@@ -9,20 +9,9 @@ namespace WebApplication1
 {
     public partial class Home_Page : System.Web.UI.Page
     {
+        // This page only links to other pages, so it has no server-side logic.
         protected void Page_Load(object sender, EventArgs e)
         {
-        }
-
-        // Redirect to Admin Login Page
-        protected void redirectToAdminLogin(object sender, EventArgs e)
-        {
-            Response.Redirect("Login Page.aspx");
-        }
-
-        // Redirect to Customer Login Page
-        protected void redirectToCustomerLogin(object sender, EventArgs e)
-        {
-            Response.Redirect("CustomerAction.aspx");
         }
     }
 }

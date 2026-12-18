@@ -166,9 +166,17 @@ Each page builds a parameterized `SqlCommand` (no string‑concatenated SQL) aga
    ```powershell
    # or from a terminal
    sqlcmd -S "(localdb)\MSSQLLocalDB" -i database\telecom.sql
+   sqlcmd -S "(localdb)\MSSQLLocalDB" -i database\sample-data.sql
    ```
-2. Insert some rows: a few profiles, accounts, plans and subscriptions. A customer signs in with an account's mobile number and password.
-3. Open `WebApplication1.csproj` in Visual Studio and run it with **F5**. NuGet restores the packages, and the app starts on `Home Page.aspx` in IIS Express. The admin demo sign‑in is `123` / `123`.
+2. Load the sample data from [`database/sample-data.sql`](database/sample-data.sql) the same way. It adds 5 customers with their plans, usage, payments, wallets, benefits, vouchers and tickets. Its dates are relative to today, so the monthly reports always have rows.
+3. Open `WebApplication1.csproj` in Visual Studio and run it with **F5**. NuGet restores the packages, and the app starts on `Home Page.aspx` in IIS Express.
+
+| Sign in as | Username | Password |
+|---|---|---|
+| Customer | `01012345678` (any sample number works) | `demo123` |
+| Admin | `123` | `123` |
+
+Both scripts were tested on SQL Server 2022: the schema builds, the sample data loads, and every view, function and procedure the pages call returns rows.
 
 To use another MSSQL instance, change `MyDatabaseConnection` in [`Web.config`](Web.config).
 
@@ -184,6 +192,7 @@ To use another MSSQL instance, change `MyDatabaseConnection` in [`Web.config`](W
 ├── Content/site.css          shared stylesheet for every page
 ├── Content/site.js           mobile number fill-in and result table formatting
 ├── database/telecom.sql      full database script (milestone 2)
+├── database/sample-data.sql  made-up customers, plans and payments to try the app
 ├── docs/                     EERD and screenshots
 └── Web.config                connection string and runtime settings
 ```

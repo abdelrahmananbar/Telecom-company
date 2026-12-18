@@ -67,6 +67,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\favicon.svg" />
     <Content Include="Content\site.css" />
     <Content Include="Content\site.js" />
     <Content Include="account plans.aspx" />
@@ -80,7 +81,6 @@
     <Content Include="benefits.aspx" />
     <Content Include="CashBack.aspx" />
     <Content Include="CASHWALL.aspx" />
-    <Content Include="clientHome.aspx" />
     <Content Include="Consumption.aspx" />
     <Content Include="customer view.aspx" />
     <Content Include="Customer Web Page.aspx" />
@@ -91,13 +91,8 @@
     <Content Include="extraamount.aspx" />
     <Content Include="highestvouch.aspx" />
     <Content Include="Home Page.aspx" />
-    <Content Include="Image\background.jpeg" />
-    <Content Include="Image\background2.jpeg" />
-    <Content Include="Image\joj.jpg" />
-    <Content Include="Image\kinga.jpg" />
     <Content Include="login.aspx" />
     <Content Include="numcash.aspx" />
-    <Content Include="offferdplans.aspx" />
     <Content Include="paymenttrans.aspx" />
     <Content Include="Paypay.aspx" />
     <Content Include="physicalVoucher.aspx" />
@@ -195,13 +190,6 @@
     <Compile Include="CASHWALL.aspx.designer.cs">
       <DependentUpon>CASHWALL.aspx</DependentUpon>
     </Compile>
-    <Compile Include="clientHome.aspx.cs">
-      <DependentUpon>clientHome.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="clientHome.aspx.designer.cs">
-      <DependentUpon>clientHome.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Consumption.aspx.cs">
       <DependentUpon>Consumption.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -285,13 +273,6 @@
     </Compile>
     <Compile Include="numcash.aspx.designer.cs">
       <DependentUpon>numcash.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="offferdplans.aspx.cs">
-      <DependentUpon>offferdplans.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="offferdplans.aspx.designer.cs">
-      <DependentUpon>offferdplans.aspx</DependentUpon>
     </Compile>
     <Compile Include="paymenttrans.aspx.cs">
       <DependentUpon>paymenttrans.aspx</DependentUpon>

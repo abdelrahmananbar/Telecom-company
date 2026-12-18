@@ -3,11 +3,12 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>Unsubscribed Plans</title>
+    <title>Plans you are not subscribed to – Telecom</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="icon" href="Content/favicon.svg" type="image/svg+xml" />
     <link href="Content/site.css" rel="stylesheet" />
     <script src="Content/site.js" defer="defer"></script>
 </head>
