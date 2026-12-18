@@ -4,87 +4,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Delete Benefits</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #007bff; /* Blue background */
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .container {
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
-            width: 100%;
-        }
-
-        .container h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: bold;
-            color: #555;
-            margin-bottom: 5px;
-        }
-
-        .form-group input[type="text"] {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-
-        .form-group button {
-            width: 100%;
-            padding: 10px;
-            background-color: #007bff;
-            color: white;
-            font-size: 16px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .form-group button:hover {
-            background-color: #0056b3; /* Darker blue when hovered */
-        }
-
-        .form-group .result-label {
-            font-size: 18px;
-            font-weight: bold;
-            text-align: center;
-            margin-top: 20px;
-            color: #007bff;
-        }
-
-        /* Button styling for return button */
-        #Button2 {
-            background-color: #28a745; /* Green color for return button */
-            margin-top: 15px;
-        }
-
-        #Button2:hover {
-            background-color: #218838; /* Darker green when hovered */
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="Content/site.css" rel="stylesheet" />
 </head>
 <body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="Home%20Page.aspx"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true" focusable="false"><rect x="0" y="12" width="4" height="6" rx="1" fill="#F2B01E" /><rect x="6" y="8" width="4" height="10" rx="1" fill="#F2B01E" /><rect x="12" y="4" width="4" height="14" rx="1" fill="#F2B01E" /><rect x="18" y="0" width="4" height="18" rx="1" fill="#F2B01E" /></svg>Telecom</a>
+            <span class="area">Admin console</span>
+            <a class="topbar-link" href="Home%20Page.aspx">Switch user</a>
+        </div>
+    </header>
+    <main class="page">
     <form id="form1" runat="server">
         <div class="container">
             <h1>Delete Benefits</h1>
@@ -111,9 +45,10 @@
 
             <!-- Return to Home page button -->
             <div class="form-group">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home page" OnClick="Button2_Click" />
+                <asp:Button ID="Button2" runat="server" Text="Return to Home page" OnClick="Button2_Click" CssClass="btn-back" />
             </div>
         </div>
     </form>
+    </main>
 </body>
 </html>

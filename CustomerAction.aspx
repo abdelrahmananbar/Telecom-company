@@ -4,108 +4,43 @@
 <html>
 <head runat="server">
     <title>Choose Action</title>
-    <style>
-        body {
-            background-image: url('Image/background2.jpeg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            height: 100vh;
-            margin: 0;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            margin-top: 50px;
-            color: white;
-            text-align: center;
-        }
-
-        /* Styling for "Hello Viewer" label */
-        .hello-viewer {
-            font-size: 1.5em;
-            color: white;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        /* Styling for Label (explicitly for visibility) */
-        #Label1 {
-            display: block;
-            font-size: 1.5em;
-            color: white;
-            text-align: center;
-            margin-top: 10px;
-        }
-
-        .button-container {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        /* Styling for Buttons */
-        .button {
-            display: inline-block;
-            margin: 10px;
-            padding: 15px 30px;
-            font-size: 1.2em;
-            background-color: #007BFF;
-            color: white;
-            text-decoration: none;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            width: 300px; /* Make all buttons have the same width */
-        }
-
-        /* Login Button with larger size and different color */
-        .login-button {
-            font-size: 1.5em;
-            padding: 20px 40px;
-            background-color: #28a745; /* Green color for login */
-            width: 340px; /* Wider than the other buttons */
-            margin-bottom: 20px;
-        }
-
-        /* Button hover effect */
-        .button:hover {
-            background-color: #0056b3;
-        }
-
-        /* Special Hover for Login Button */
-        .login-button:hover {
-            background-color: #218838; /* Darker green for hover effect */
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="Content/site.css" rel="stylesheet" />
 </head>
 <body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="Home%20Page.aspx"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true" focusable="false"><rect x="0" y="12" width="4" height="6" rx="1" fill="#F2B01E" /><rect x="6" y="8" width="4" height="10" rx="1" fill="#F2B01E" /><rect x="12" y="4" width="4" height="14" rx="1" fill="#F2B01E" /><rect x="18" y="0" width="4" height="18" rx="1" fill="#F2B01E" /></svg>Telecom</a>
+            <span class="area">Customer portal</span>
+            <a class="topbar-link" href="Home%20Page.aspx">Switch user</a>
+        </div>
+    </header>
+    <main class="page">
     <form id="form1" runat="server">
-        <div>
-            <!-- Hello Viewer Message -->
-            <div class="hello-viewer">
-                
-                <!-- Make Label visible outside the H2 -->
-               
-            </div>
-
-            <!-- Welcome Title -->
-            <h1>Welcome! Choose Your Action</h1>
-
-            <!-- Button Container -->
-            <div class="button-container">
-                <!-- Login Button with Larger Size and Different Color -->
-                <asp:Button ID="btnLogin" runat="server" CssClass="button login-button" Text="Login" OnClick="btnLogin_Click" />
-                    <asp:Button ID="Button2" runat="server" CssClass="button login-button" Text="Return back" OnClick="btnLogin2_Click" />
-                <!-- Other Buttons Below, Sized to Fit Smaller Width -->
-                <asp:Button ID="Button1" runat="server" CssClass="button" Text="All Shops" OnClick="Button1_Click" />
-                <asp:Button ID="btnViewServices" runat="server" CssClass="button" Text="View All Services" OnClick="btnViewServices_Click" />
-            </div>
+        <h1>Customer portal</h1>
+        <p class="lead">Sign in to manage your line, or browse plans and shops without signing in.</p>
+        <div class="doors">
+            <section class="door">
+                <h3>Your account</h3>
+                <p>Usage, payments, wallet, vouchers, benefits and support tickets for your mobile number.</p>
+                <asp:Button ID="btnLogin" runat="server" Text="Sign in" OnClick="btnLogin_Click" />
+            </section>
+            <section class="door">
+                <h3>Browse</h3>
+                <p>Every service plan on offer, and the shops where vouchers can be redeemed.</p>
+                <div class="button-container">
+                    <asp:Button ID="btnViewServices" runat="server" Text="View service plans" OnClick="btnViewServices_Click" />
+                    <asp:Button ID="Button1" runat="server" CssClass="btn-secondary" Text="View shops" OnClick="Button1_Click" />
+                </div>
+            </section>
+        </div>
+        <div class="page-actions">
+            <asp:Button ID="Button2" runat="server" CssClass="btn-back" Text="Back to start" OnClick="btnLogin2_Click" />
         </div>
     </form>
+    </main>
 </body>
 </html>

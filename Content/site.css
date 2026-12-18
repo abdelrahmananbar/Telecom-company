@@ -1,0 +1,513 @@
+/*
+ * Telecom portal: one stylesheet for every page.
+ *
+ * Palette
+ *   ink     #0F1B2D  top bar, headings, body text
+ *   paper   #EEF2F5  page background
+ *   panel   #FFFFFF  forms and tables
+ *   line    #D3DCE4  borders and table rules
+ *   muted   #5A6B7B  secondary text
+ *   teal    #0B6E69  primary actions, links
+ *   amber   #F2B01E  the signal mark and active states only
+ *   red     #B3261E  errors
+ *
+ * ASP.NET renders asp:Button as <input type="submit">, asp:Label as <span> (or
+ * <label> when it has AssociatedControlID), asp:TextBox as <input> and
+ * asp:GridView as <table>, so the rules below style those elements directly.
+ */
+
+:root {
+    --ink: #0F1B2D;
+    --ink-2: #1D2B40;
+    --paper: #EEF2F5;
+    --panel: #FFFFFF;
+    --line: #D3DCE4;
+    --line-strong: #B7C4D0;
+    --muted: #5A6B7B;
+    --teal: #0B6E69;
+    --teal-dark: #08534F;
+    --teal-tint: #E3F1EF;
+    --amber: #F2B01E;
+    --red: #B3261E;
+    --red-tint: #FBEAE8;
+    --radius: 10px;
+    --font: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.5;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+    background: var(--ink);
+    color: #FFFFFF;
+}
+
+.topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+}
+
+.brand svg {
+    display: block;
+}
+
+.area {
+    padding: 3px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    color: #D7E0EA;
+}
+
+.topbar-link {
+    margin-left: auto;
+    color: #D7E0EA;
+    font-size: 0.9375rem;
+    text-decoration: none;
+}
+
+.topbar-link:hover,
+.topbar-link:focus-visible {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* ---------- Page ---------- */
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+}
+
+/* Every page's own wrappers collapse into the page column. */
+.page form,
+.page .container,
+.page .form-container,
+.page .grid-container,
+.page .gridview-container,
+.page .input-container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    text-align: left;
+}
+
+h1,
+.title {
+    margin: 0 0 8px;
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+h2 {
+    margin: 32px 0 12px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+h3 {
+    margin: 0 0 4px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.lead {
+    margin: 0 0 28px;
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 1.0625rem;
+}
+
+p {
+    max-width: 72ch;
+}
+
+a {
+    color: var(--teal);
+}
+
+/* ---------- Forms ---------- */
+
+/* Field labels and the text before inputs. */
+label,
+.page span {
+    display: block;
+    margin: 18px 0 6px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+/* Empty result labels take no space until the code fills them in. */
+.page span:empty {
+    display: none;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+}
+
+input::placeholder {
+    color: #8A98A6;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(11, 110, 105, 0.18);
+}
+
+/* The page's own <br /> tags between controls would double the spacing. */
+label + br,
+input + br,
+select + br,
+.form-group br {
+    display: none;
+}
+
+.form-group {
+    margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+input[type="submit"],
+input[type="button"],
+button {
+    display: inline-block;
+    margin: 24px 12px 0 0;
+    padding: 11px 20px;
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    background: var(--teal);
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button:hover {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+}
+
+input[type="submit"]:focus-visible,
+input[type="button"]:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+}
+
+/* Secondary buttons, including the ones that only go back to a previous page. */
+input.btn-back,
+input.btn-secondary {
+    background: transparent;
+    color: var(--ink-2);
+    border-color: var(--line-strong);
+}
+
+input.btn-back:hover,
+input.btn-secondary:hover {
+    background: var(--panel);
+    border-color: var(--ink-2);
+}
+
+.button-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+}
+
+/* ---------- Results (GridView) ---------- */
+
+table {
+    width: 100%;
+    margin: 28px 0 0;
+    border: 1px solid var(--line) !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--panel);
+    font-size: 0.9375rem;
+}
+
+th,
+td {
+    padding: 11px 14px;
+    border: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #F5F8FA;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+tbody tr:hover td {
+    background: #F7FAFB;
+}
+
+/* asp:RadioButtonList renders as a layout table: undo the results-table look. */
+.radio-list table {
+    width: auto;
+    margin: 4px 0 0;
+    border: 0 !important;
+    background: none;
+}
+
+.radio-list td {
+    padding: 4px 0;
+    border: 0 !important;
+}
+
+.radio-list tbody tr:hover td {
+    background: none;
+}
+
+.radio-list label {
+    display: inline;
+    margin: 0 0 0 8px;
+    font-weight: 400;
+}
+
+.radio-list input[type="radio"] {
+    accent-color: var(--teal);
+}
+
+/* ---------- Messages ---------- */
+
+.result-label,
+.message-label,
+.message,
+.label-success {
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+.error-label {
+    color: var(--red);
+}
+
+/* ---------- Hub pages ---------- */
+
+/* Home: two doors, customer and admin. */
+.doors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.door {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.door p {
+    flex: 1;
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.door button,
+.door input[type="submit"] {
+    align-self: flex-start;
+}
+
+/* Groups of actions on the customer and admin dashboards. */
+.section {
+    margin-top: 36px;
+}
+
+.section h2 {
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The signal mark: four rising bars, the one accent of the interface. */
+.page .bars {
+    margin: 0;
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+}
+
+.bars i {
+    width: 3px;
+    border-radius: 1px;
+    background: var(--amber);
+}
+
+.bars i:nth-child(1) { height: 25%; }
+.bars i:nth-child(2) { height: 50%; }
+.bars i:nth-child(3) { height: 75%; }
+.bars i:nth-child(4) { height: 100%; }
+
+/* Customer dashboard tiles: each one is an asp:Button with class "tile". */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+input.tile {
+    margin: 0;
+    width: 100%;
+    min-height: 72px;
+    padding: 16px 18px;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 8px;
+    text-align: left;
+    white-space: normal;
+    font-weight: 600;
+}
+
+input.tile:hover {
+    background: var(--panel);
+    border-color: var(--line-strong);
+    border-left-color: var(--amber);
+}
+
+/* Admin console: each action is a row with a description and its button. */
+.actions {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.action:last-child {
+    border-bottom: 0;
+}
+
+.action span {
+    margin: 0;
+    font-weight: 400;
+    color: var(--ink-2);
+}
+
+.action input[type="submit"] {
+    flex: none;
+    margin: 0;
+    min-width: 96px;
+    padding: 8px 16px;
+}
+
+.page-actions {
+    margin-top: 32px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+    .page {
+        padding: 24px 16px 48px;
+    }
+
+    h1,
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .action {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

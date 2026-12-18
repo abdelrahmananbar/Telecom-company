@@ -1,0 +1,14 @@
+# Visual Studio build output
+bin/
+obj/
+packages/
+
+# Per-user Visual Studio files
+.vs/
+*.user
+*.suo
+*.pubxml.user
+
+# OS files
+Thumbs.db
+.DS_Store

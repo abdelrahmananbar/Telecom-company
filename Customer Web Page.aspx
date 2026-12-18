@@ -4,90 +4,63 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Customer Web Page</title>
-    <style>
-        body {
-            background-color: #f4f4f4;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: auto;
-            text-align: center;
-        }
-        .title {
-            font-size: 28px;
-            margin-bottom: 20px;
-            color: #333;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-        .box {
-            padding: 20px;
-            background-color: #000082; /* Dark purple background */
-            color: white;
-            text-align: center;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-            font-size: 16px;
-            font-weight: bold;
-        }
-        .box:hover {
-            background-color: #3a0066; /* Darker purple on hover */
-            transform: translateY(-5px); /* Slight lift effect */
-        }
-        .box1 {
-    padding: 20px;
-    background-color: #ff00dc; /* Dark purple background */
-    color: white;
-    text-align: center;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    font-size: 16px;
-    font-weight: bold;
-}
-.box1:hover {
-    background-color: #ff0000; /* Darker purple on hover */
-    transform: translateY(-5px); /* Slight lift effect */
-}
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="Content/site.css" rel="stylesheet" />
 </head>
 <body>
-    <form id="form1" runat="server">
-        <div class="container">
-            <h1 class="title">Hello Customer!</h1>
-            <div class="grid">
-                <!-- Each box represents a procedure -->
-                <asp:Button runat="server" CssClass="box" Text="Consumption" OnClick="Consumption_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Unsubscribed Plans" OnClick="UnsubscribedPlans_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Usage Plan Current Month" OnClick="UsagePlanCurrentMonth_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Cashback Wallet Customer" OnClick="CashbackWalletCustomer_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Technical Support Tickets" OnClick="TicketAccountCustomer_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Highest Voucher" OnClick="HighestVoucher_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Remaining Plan Amount" OnClick="RemainingPlanAmount_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Extra Plan Amount" OnClick="ExtraPlanAmount_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Top Successful Payments" OnClick="TopSuccessfulPayments_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Subscribed Plans in 5 Months" OnClick="SubscribedPlans5Months_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Initiate Plan Payment" OnClick="InitiatePlanPayment_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Wallet Cashback Payment" OnClick="PaymentWalletCashback_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Balance Payment" OnClick="InitiateBalancePayment_Click" />
-                <asp:Button runat="server" CssClass="box" Text="Redeem Voucher Points" OnClick="RedeemVoucherPoints_Click" />
-                 <asp:Button runat="server" CssClass="box" Text="All Benefits" OnClick="AllBenefits_Click" />
-            </div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="Home%20Page.aspx"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true" focusable="false"><rect x="0" y="12" width="4" height="6" rx="1" fill="#F2B01E" /><rect x="6" y="8" width="4" height="10" rx="1" fill="#F2B01E" /><rect x="12" y="4" width="4" height="14" rx="1" fill="#F2B01E" /><rect x="18" y="0" width="4" height="18" rx="1" fill="#F2B01E" /></svg>Telecom</a>
+            <span class="area">Customer portal</span>
+            <a class="topbar-link" href="Home%20Page.aspx">Switch user</a>
         </div>
-        <asp:Button ID="Button1" runat="server" CssClass="box1" Text="Return to Home Page" OnClick="Button1_Click" />
+    </header>
+    <main class="page">
+    <form id="form1" runat="server">
+        <h1>Your account</h1>
+        <p class="lead">Choose what you want to see or do for your line.</p>
+            <section class="section">
+                <h2><span class="bars"><i></i><i></i><i></i><i></i></span>Plans and usage</h2>
+                <div class="tiles">
+                    <asp:Button runat="server" CssClass="tile" Text="Consumption for a plan" OnClick="Consumption_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Usage this month" OnClick="UsagePlanCurrentMonth_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Remaining plan amount" OnClick="RemainingPlanAmount_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Extra plan amount" OnClick="ExtraPlanAmount_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Plans you are not subscribed to" OnClick="UnsubscribedPlans_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Plans subscribed in the last 5 months" OnClick="SubscribedPlans5Months_Click" />
+                </div>
+            </section>
+            <section class="section">
+                <h2><span class="bars"><i></i><i></i><i></i><i></i></span>Payments and wallet</h2>
+                <div class="tiles">
+                    <asp:Button runat="server" CssClass="tile" Text="Renew a plan" OnClick="InitiatePlanPayment_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Top up your balance" OnClick="InitiateBalancePayment_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Wallet cashback from a payment" OnClick="PaymentWalletCashback_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Cashback in your wallet" OnClick="CashbackWalletCustomer_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Top successful payments" OnClick="TopSuccessfulPayments_Click" />
+                </div>
+            </section>
+            <section class="section">
+                <h2><span class="bars"><i></i><i></i><i></i><i></i></span>Rewards</h2>
+                <div class="tiles">
+                    <asp:Button runat="server" CssClass="tile" Text="Your highest-value voucher" OnClick="HighestVoucher_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="Redeem points for a voucher" OnClick="RedeemVoucherPoints_Click" />
+                    <asp:Button runat="server" CssClass="tile" Text="All benefits" OnClick="AllBenefits_Click" />
+                </div>
+            </section>
+            <section class="section">
+                <h2><span class="bars"><i></i><i></i><i></i><i></i></span>Support</h2>
+                <div class="tiles">
+                    <asp:Button runat="server" CssClass="tile" Text="Open support tickets" OnClick="TicketAccountCustomer_Click" />
+                </div>
+            </section>
+        <div class="page-actions">
+            <asp:Button ID="Button1" runat="server" CssClass="btn-back" Text="Back to start" OnClick="Button1_Click" />
+        </div>
     </form>
+    </main>
 </body>
 </html>
-

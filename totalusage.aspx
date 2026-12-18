@@ -4,77 +4,22 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Total Usage from an Account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="Content/site.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f8ff;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 40%;
-            margin: 50px auto;
-            padding: 30px;
-            background-color: #ffffff;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-        }
-        h1 {
-            text-align: center;
-            color: #007bff;
-            font-size: 26px;
-            margin-bottom: 20px;
-        }
-        .label-header {
-            text-align: center;
-            font-size: 20px;
-            font-weight: bold;
-            color: #17a2b8;
-            margin-bottom: 10px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        .form-control {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        #hello {
-            color: #dc3545;
-            font-weight: bold;
-            text-align: center;
-            display: block;
-            margin-top: 10px;
-        }
-        .button-container {
-            text-align: center;
-            margin-top: 30px;
-        }
-        #Button1, #Button2 {
-            background-color: #28a745;
-            color: white;
-            font-size: 18px;
-            padding: 10px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        #Button1:hover, #Button2:hover {
-            background-color: #218838;
-        }
-        .grid-container {
-            margin-top: 20px;
-            overflow-x: auto;
-        }
-        #GridView1 {
-            margin-top: 20px;
-        }
-    </style>
 </head>
 <body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="Home%20Page.aspx"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true" focusable="false"><rect x="0" y="12" width="4" height="6" rx="1" fill="#F2B01E" /><rect x="6" y="8" width="4" height="10" rx="1" fill="#F2B01E" /><rect x="12" y="4" width="4" height="14" rx="1" fill="#F2B01E" /><rect x="18" y="0" width="4" height="18" rx="1" fill="#F2B01E" /></svg>Telecom</a>
+            <span class="area">Admin console</span>
+            <a class="topbar-link" href="Home%20Page.aspx">Switch user</a>
+        </div>
+    </header>
+    <main class="page">
     <form id="form1" runat="server">
         <div class="container">
             <h1>Total Usage from an Account</h1>
@@ -108,9 +53,10 @@
 
             <!-- Return to Home Page Button -->
             <div class="button-container">
-                <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" />
+                <asp:Button ID="Button2" runat="server" Text="Return to Home Page" OnClick="Button2_Click" CssClass="btn-back" />
             </div>
         </div>
     </form>
+    </main>
 </body>
 </html>

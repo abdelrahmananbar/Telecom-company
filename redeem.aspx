@@ -4,103 +4,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Redeem Voucher</title>
-    <style>
-        body {
-            background-image: url('Images/Background.jpeg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            height: 100vh;
-            margin: 0;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            color: white;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        p {
-            font-size: 1.2em;
-            color: white;
-            text-align: center;
-        }
-
-        .form-container {
-            background-color: rgba(0, 0, 0, 0.7); /* Transparent background */
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.5);
-        }
-
-        .form-container p {
-            margin: 15px 0;
-        }
-
-        /* TextBox Styling */
-        input[type="text"], .aspNetDisabled {
-            padding: 10px;
-            font-size: 1em;
-            width: 100%;
-            max-width: 300px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            outline: none;
-        }
-
-        input[type="text"]:focus {
-            border-color: #007BFF;
-        }
-
-        /* Button Styling */
-        .button {
-            display: inline-block;
-            padding: 10px 30px;
-            font-size: 1.2em;
-            background-color: #007BFF;
-            color: white;
-            text-decoration: none;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 15px;
-            width: 340px; /* Same size for consistency */
-        }
-
-        .button:hover {
-            background-color: #0056b3;
-        }
-
-        /* Return Button with a different color */
-        .return-button {
-            background-color: #28a745; /* Green color */
-        }
-
-        .return-button:hover {
-            background-color: #218838; /* Darker green */
-        }
-
-        /* Label Styling */
-        .message-label {
-            font-size: 1.2em;
-            color: red;
-            margin-top: 10px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="Content/site.css" rel="stylesheet" />
 </head>
 <body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="Home%20Page.aspx"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true" focusable="false"><rect x="0" y="12" width="4" height="6" rx="1" fill="#F2B01E" /><rect x="6" y="8" width="4" height="10" rx="1" fill="#F2B01E" /><rect x="12" y="4" width="4" height="14" rx="1" fill="#F2B01E" /><rect x="18" y="0" width="4" height="18" rx="1" fill="#F2B01E" /></svg>Telecom</a>
+            <span class="area">Customer portal</span>
+            <a class="topbar-link" href="Home%20Page.aspx">Switch user</a>
+        </div>
+    </header>
+    <main class="page">
     <form id="form1" runat="server">
         <div class="form-container">
             <!-- Page Title -->
             <h1>Redemption Page</h1>
-            <p>Red_Redeem_Redemption</p>
+            <p class="lead">Exchange your points for a voucher.</p>
 
             <!-- Mobile Number Input -->
             <p>
@@ -122,9 +45,10 @@
 
             <!-- Return to Home Page Button -->
             <p>
-                <asp:Button ID="Button1" runat="server" CssClass="button return-button" Text="Return to Home Page" OnClick="Button1_Click" />
+                <asp:Button ID="Button1" runat="server" CssClass="btn-back" Text="Return to Home Page" OnClick="Button1_Click" />
             </p>
         </div>
     </form>
+    </main>
 </body>
 </html>
